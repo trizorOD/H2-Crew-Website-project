@@ -1,0 +1,68 @@
+/* Global styles shared by every page. Page styles live in styles/pages/*.css, scoped by .pg-<page>. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FCFAF4; }
+body.menu-open { overflow: hidden; }
+img { max-width: 100%; }
+.site { min-height: 100vh; overflow-x: clip; }
+#content { scroll-margin-top: 90px; }
+[id] { scroll-margin-top: 96px; }
+
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: #F6B829; color: #16241B; padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+
+/* ---------- header: burger + mobile menu ---------- */
+.site-hdr .burger { display: none; margin-left: auto; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #1E5631; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; }
+.site-hdr .burger span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .25s, opacity .2s; }
+.site-hdr.is-open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.site-hdr.is-open .burger span:nth-child(2) { opacity: 0; }
+.site-hdr.is-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.site-hdr nav.main-nav .nav-call { display: none; }
+
+@media (max-width: 900px) {
+  .site-hdr .bar { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; }
+  .site-hdr .logo { width: 120px; height: 53px; }
+  .site-hdr .burger { display: flex; }
+  .site-hdr nav.main-nav {
+    position: fixed; left: 0; right: 0; top: 69px; bottom: 0; z-index: 30;
+    display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 18px max(5vw, 18px) 32px;
+    background: #FCFAF4; overflow-y: auto;
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility 0s .2s;
+  }
+  .site-hdr.is-open nav.main-nav { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+  .site-hdr nav.main-nav a { font-size: 22px; padding: 16px 18px; border-radius: 16px; border-bottom: 1px solid #ECE5D3; }
+  .site-hdr nav.main-nav a[aria-current='page'] { border-bottom-color: transparent; }
+  .site-hdr nav.main-nav .nav-call { display: block; margin-top: 14px; text-align: center; background: #1E5631; color: #fff; border: 0; font-size: 18px; }
+}
+
+/* ---------- forms ---------- */
+.form-status:empty { display: none; }
+.form-status { font-weight: 700; color: #1E5631; }
+button[disabled] { opacity: .65; cursor: progress; }
+.qf-in { font: 17px "Plus Jakarta Sans", sans-serif; padding: 12px 14px; border: 1px solid #DCD5C3; border-radius: 12px; background: #FFFDF8; color: #16241B; min-height: 48px; width: 100%; }
+.qf-in:focus { outline: none; border-color: #1E5631; box-shadow: 0 0 0 3px rgba(30, 86, 49, .15); }
+
+/* ---------- phones: undo desktop-only inline layouts from the design ---------- */
+@media (max-width: 760px) {
+  .site main [style*='grid-template-columns'] { grid-template-columns: minmax(0, 1fr) !important; }
+  .site .two { grid-template-columns: minmax(0, 1fr) !important; }
+  .site main section[style*='padding'] { padding-left: max(5vw, 18px) !important; padding-right: max(5vw, 18px) !important; }
+  .site h1 { font-size: clamp(36px, 10vw, 48px); }
+  .site h2 { font-size: clamp(28px, 8vw, 38px); }
+  .site .btn { min-height: 50px; }
+  .site footer .legal { flex-direction: column; }
+}
+
+/* wide data tables scroll sideways on small screens instead of squeezing */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 760px) {
+  .site .table-scroll table { min-width: 520px; }
+  .site .table-scroll { margin: 0 -4px; padding: 0 4px; }
+  .site .cx-line b { font-size: 17px; }
+}
+.site .qf-in { font: 17px "Plus Jakarta Sans", sans-serif; padding: 12px 14px; border: 1px solid #DCD5C3; border-radius: 12px; background: #FFFDF8; color: #16241B; min-height: 48px; width: 100%; }
+.site .qf-in:focus { outline: none; border-color: #1E5631; box-shadow: 0 0 0 3px rgba(30, 86, 49, .15); }
+
+/* the header's blur would trap the fixed mobile menu inside the header bar, so drop it on phones */
+@media (max-width: 900px) {
+  .site header.site-hdr.solid { backdrop-filter: none; -webkit-backdrop-filter: none; background: #FCFAF4; }
+}

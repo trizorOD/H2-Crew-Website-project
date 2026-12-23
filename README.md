@@ -1,37 +1,71 @@
-# H2 Crew Website — entire project
+# H2 Crew website
 
-This project’s pages, files, and uploads as this browser tab had them at export.
-Anything left out is listed below.
+React (Vite) frontend + Node.js (Express) backend. Four pages: **Services** (home), **Recruitment**, **Supplemental Caps**, **Contact**. Works on desktop, tablet and phone (with a mobile menu).
 
-## Contents
+## Quick start
 
-- `Contact.dc.html`
-- `Logos-2.dc.html`
-- `Logos-3.dc.html`
-- `Logos-4.dc.html`
-- `Logos.dc.html`
-- `Main.dc.html`
-- `Recruitment.dc.html`
-- `Supplemental-Caps.dc.html`
-- `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
-- `assets/` — files uploaded to the design (images, fonts, media)
-- `_runtime/` — what runs the pages in a browser; not part of the design
+Requires Node.js 18.18 or newer.
 
-## Uploaded files
+```bash
+npm install
+cp .env.example .env      # optional: add SMTP settings to get form emails
+npm run dev               # site: http://localhost:5173  (API runs on :3000)
+```
 
-Images, fonts and media uploaded to the design are written once each under
-`assets/` — 15 in this export — and the exported files refer to them there. A
-reference a script puts together while the page runs (for example
-`"/_blob/" + id`) is not rewritten and does not load from this folder.
+## Production
 
-A page in a subfolder may not show an upload that reaches it through a script, a data
-file or an imported component, because those files link to `assets/` from a different folder.
+```bash
+npm install
+npm run build             # builds the React app into /dist
+npm start                 # serves site + API on http://localhost:3000 (PORT in .env)
+```
 
-## Viewing
+One Node process serves both the website and the API, so it can run on any Node host
+(Render, Railway, Fly.io, DigitalOcean App Platform, a VPS with PM2, etc.) or with Docker:
 
-To view a page, start a local web server in this folder (for example `python3 -I -m http.server`), then open an artboard’s `.dc.html` file through it. Opening the file directly may not work, because some browsers block its scripts.
+```bash
+docker build -t h2crew-web .
+docker run -p 3000:3000 --env-file .env -v $(pwd)/server/data:/app/server/data h2crew-web
+```
 
-## Left out of this export
+## Forms
 
-The export never includes hidden files (files whose names start with a dot) or
-files the editor keeps for its own use.
+| Form | Page | API |
+| --- | --- | --- |
+| "Tell us about your season" | Contact | `POST /api/contact` (name, email required) |
+| "Tell us who you need" | Recruitment | `POST /api/quote` (positions, headcount, email required) |
+
+Every submission is:
+1. validated on the server,
+2. saved as one line in `server/data/submissions.jsonl` (so nothing is lost),
+3. emailed to `NOTIFY_TO` (default hello@h2crewagency.com) when SMTP settings are filled in `.env`.
+
+The API is rate-limited (20 requests per 15 minutes per visitor) and has a simple bot trap.
+`GET /api/health` returns `{ "ok": true }` for uptime checks.
+
+## Project structure
+
+```
+client/                 React app (Vite)
+  index.html
+  src/
+    App.jsx             routes
+    site.js             menu items, phone and email (edit here)
+    components/         Header (with mobile menu), Footer, Layout, SvgDefs (logo)
+    pages/              Services, Recruitment, SupplementalCaps, Contact, NotFound
+    hooks/              useSubmitForm (sends forms to the API), usePageTitle
+    styles/base.css     global + mobile styles
+    styles/pages/*.css  each page's styles, scoped by .pg-<page>
+    assets/img/         photos
+server/
+  index.js              Express: API + serves the built site
+  lib/validate.js       form validation
+  lib/store.js          saves submissions
+  lib/mailer.js         email notifications (nodemailer)
+```
+
+## Editing content
+
+Text lives directly in `client/src/pages/*.jsx`. Phone, email and menu items are in `client/src/site.js`
+(the Contact page and the call buttons also contain the phone number in text).
+Photos are in `client/src/assets/img/` — replace a file with one of the same name to swap a photo.
